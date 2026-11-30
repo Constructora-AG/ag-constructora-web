@@ -13,10 +13,10 @@ export default function Legal() {
   const bloques = leerLegal("politica-de-datos");
   return (
     <>
-      <PageHead num="L-02" titulo="Documento legal" dato="Ley 1581 de 2012" h1="Política de tratamiento de datos" />
-      <section className="section section--tight" style={{ paddingTop: 0 }}>
+      <PageHead eyebrow="Ley 1581 de 2012" h1="Política de tratamiento de datos" />
+      <section className="section">
         <div className="wrap">
-          <article className={s.prosa}>
+          <article className={`${s.prosa} desde-eje`}>
             {bloques.map((b, i) => (b.t === "h" ? <h2 key={i}>{b.x}</h2> : <p key={i}>{b.x}</p>))}
           </article>
         </div>

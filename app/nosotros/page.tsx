@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Cajetin, PageHead } from "@/components/ui";
+import { Cab, PageHead } from "@/components/ui";
 import { TOTALES } from "@/lib/proyectos";
 import { numero } from "@/lib/site";
 import s from "../paginas.module.css";
@@ -45,27 +45,27 @@ export default function Nosotros() {
   return (
     <>
       <PageHead
-        num="N-01"
-        titulo="Quiénes somos"
-        dato={`${numero(TOTALES.viviendas)} viviendas · ${TOTALES.municipios} municipios`}
-        h1="Somos una constructora familiar del Atlántico"
+        eyebrow={`${numero(TOTALES.viviendas)} viviendas · ${TOTALES.municipios} municipios`}
+        h1="Una constructora familiar del Atlántico"
         lead="AG Constructora pertenece a un grupo familiar con experiencia en distintos sectores de la economía del país. Diseñamos, planeamos y construimos nuestros proyectos en la región Caribe."
+        foto="/img/hv/equipo-obra.webp"
+        fotoAlt="Equipo de AG Constructora en obra"
       />
 
-      <section className="section section--tight" style={{ paddingTop: 0 }}>
+      <section className="section">
         <div className="wrap">
-          <div className={s.dos}>
-            <div className={`${s.foto} marco`}>
-              <Image src="/img/hv/equipo-obra.webp" alt="Equipo de AG Constructora en obra" fill sizes="(max-width: 900px) 100vw, 50vw" />
+          <div className={s.mision}>
+            <div className={s.misionFoto} data-reveal>
+              <Image src="/img/hv/sanantonio-aereo-2.webp" alt="Urbanización San Antonio en Sabanagrande, entregada por AG Constructora" fill sizes="(max-width: 1100px) 100vw, 50vw" />
             </div>
-            <div className="stack" style={{ ["--gap" as string]: "28px" }}>
+            <div className={s.misionTxt} data-reveal>
               <div>
-                <p className="mono cota-txt">Misión</p>
-                <p className="lead">Desarrollar proyectos inmobiliarios con estándares de calidad en materiales y acabados, que respondan a las necesidades y expectativas de nuestros clientes.</p>
+                <p className="eyebrow">Misión</p>
+                <p className={s.grande}>Desarrollar proyectos inmobiliarios con estándares de calidad en materiales y acabados, que respondan a las necesidades y expectativas de nuestros clientes.</p>
               </div>
               <div>
-                <p className="mono cota-txt">Visión</p>
-                <p className="lead">Aumentar el número de proyectos y, en diez años, ser reconocidos como una de las mejores constructoras de la región Caribe, generando progreso y desarrollo.</p>
+                <p className="eyebrow">Visión</p>
+                <p className={s.grande}>Aumentar el número de proyectos y, en diez años, ser reconocidos como una de las mejores constructoras de la región Caribe, generando progreso y desarrollo.</p>
               </div>
               <p className="muted">Nos acompañan profesionales con amplia trayectoria en la construcción de la región, que han aportado al desarrollo de la ciudad.</p>
             </div>
@@ -75,11 +75,11 @@ export default function Nosotros() {
 
       <section className="section section--ink">
         <div className="wrap">
-          <Cajetin num="N-02" titulo="Valores" dato={`${VALORES.length} principios`} />
+          <Cab eyebrow="Valores" titulo="Lo que nos exigimos en cada obra" />
           <ul className={s.valores}>
             {VALORES.map(([t, d]) => (
               <li key={t} data-reveal>
-                <h3 className="display d-s">{t}</h3>
+                <h3>{t}</h3>
                 <p>{d}</p>
               </li>
             ))}
@@ -87,20 +87,20 @@ export default function Nosotros() {
         </div>
       </section>
 
-      <section className="section section--tight">
+      <section className="section">
         <div className="wrap">
-          <Cajetin num="N-03" titulo="Servicios" dato="Del plano a la entrega" />
-          <ul className={s.servicios}>
+          <Cab eyebrow="Servicios" titulo="Del plano a la entrega" />
+          <ul className={`${s.servicios} desde-eje`} data-reveal>
             {SERVICIOS.map((x) => <li key={x}>{x}</li>)}
           </ul>
         </div>
       </section>
 
-      <section className="section section--tight">
+      <section className="section">
         <div className="wrap">
-          <Cajetin num="N-04" titulo="Contratos con Triple A en 2026" dato="Experiencia en servicios" />
-          <div className={s.contratos}>
-            {TRIPLE_A.map((t, i) => <div key={t}><span>Contrato {i + 1}</span>{t}</div>)}
+          <Cab eyebrow="Triple A · 2026" titulo="Contratos de servicios en curso" />
+          <div className={s.contratos} data-reveal>
+            {TRIPLE_A.map((t) => <div key={t}>{t}</div>)}
           </div>
         </div>
       </section>

@@ -1,8 +1,8 @@
-.form { display: grid; gap: 18px; padding: clamp(20px, 3vw, 36px); border: 1px solid var(--linea); background: var(--blanco); }
-.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.acepto { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; cursor: pointer; }
-.acepto input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--grafito); flex: none; }
-.acepto a { color: var(--cota); }
-.error { margin: 0; color: var(--rojo); border-left: 3px solid var(--rojo); padding-left: 10px; }
-.form :global(.btn) { justify-content: center; }
-@media (max-width: 640px) { .fila { grid-template-columns: 1fr; } }
+.form { display: grid; gap: 28px; }
+.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.acepto { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; cursor: pointer; color: var(--ink-2); }
+.acepto input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--verde-osc); flex: none; }
+.acepto a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--verde); text-underline-offset: 4px; }
+.error { margin: 0; color: var(--rojo); border-left: 2px solid var(--rojo); padding-left: 12px; }
+.form :global(.btn) { justify-self: start; min-width: 240px; }
+@media (max-width: 640px) { .fila { grid-template-columns: 1fr; } .form :global(.btn) { justify-self: stretch; } }

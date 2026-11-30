@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Mono, Public_Sans } from "next/font/google";
+import { Jost, Kaushan_Script } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import Header from "@/components/Header";
@@ -7,9 +7,8 @@ import Footer from "@/components/Footer";
 import Motion from "@/components/Motion";
 import WhatsAppFlotante from "@/components/WhatsAppFlotante";
 
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
-const publicSans = Public_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono", display: "swap" });
+const jost = Jost({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-jost", display: "swap" });
+const kaushan = Kaushan_Script({ subsets: ["latin"], weight: "400", variable: "--font-script", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -19,7 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export const viewport: Viewport = { themeColor: "#1d2427" };
+export const viewport: Viewport = { themeColor: "#14181a" };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -34,9 +33,11 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-CO" className={`${archivo.variable} ${publicSans.variable} ${plex.variable}`}>
+    <html lang="es-CO" className={`${jost.variable} ${kaushan.variable}`}>
       <body>
         <a className="skip" href="#contenido">Saltar al contenido</a>
+        {/* Los ejes del edificio: dos líneas verticales que recorren todo el sitio */}
+        <div className="ejes" aria-hidden><div><i /><i /></div></div>
         <Header />
         <main id="contenido">{children}</main>
         <Footer />

@@ -34,29 +34,29 @@ export default function FormContacto() {
   return (
     <form className={s.form} onSubmit={enviar} noValidate={false}>
       <div className={s.fila}>
-        <label className="campo"><span className="mono">Nombre</span><input name="nombre" required autoComplete="name" /></label>
-        <label className="campo"><span className="mono">Teléfono / WhatsApp</span><input name="telefono" required type="tel" autoComplete="tel" inputMode="tel" /></label>
+        <label className="campo"><span>Nombre</span><input name="nombre" required autoComplete="name" /></label>
+        <label className="campo"><span>Teléfono / WhatsApp</span><input name="telefono" required type="tel" autoComplete="tel" inputMode="tel" /></label>
       </div>
       <label className="campo">
-        <span className="mono">Proyecto de interés</span>
+        <span>Proyecto de interés</span>
         <select name="proyecto" defaultValue="AQUA Club Residencial">
           {PROYECTOS.filter((p) => p.estado !== "entregado").map((p) => <option key={p.slug}>{p.nombre}</option>)}
           <option>Aún no sé</option>
         </select>
       </label>
       <div className={s.fila}>
-        <label className="campo"><span className="mono">¿Qué tipo de cliente eres?</span>
+        <label className="campo"><span>¿Qué tipo de cliente eres?</span>
           <select name="perfil">{PERFIL.map((x) => <option key={x}>{x}</option>)}</select></label>
-        <label className="campo"><span className="mono">Ingresos mensuales</span>
+        <label className="campo"><span>Ingresos mensuales</span>
           <select name="ingresos" defaultValue={INGRESOS[2]}>{INGRESOS.map((x) => <option key={x}>{x}</option>)}</select></label>
       </div>
       <div className={s.fila}>
-        <label className="campo"><span className="mono">Centrales de riesgo</span>
+        <label className="campo"><span>Centrales de riesgo</span>
           <select name="riesgo">{RIESGO.map((x) => <option key={x}>{x}</option>)}</select></label>
-        <label className="campo"><span className="mono">¿Tienes crédito aprobado?</span>
+        <label className="campo"><span>¿Tienes crédito aprobado?</span>
           <select name="credito"><option>No</option><option>Sí</option><option>En trámite</option></select></label>
       </div>
-      <label className="campo"><span className="mono">Mensaje (opcional)</span><textarea name="mensaje" rows={3} /></label>
+      <label className="campo"><span>Mensaje (opcional)</span><textarea name="mensaje" rows={3} /></label>
       <label className={s.acepto}>
         <input type="checkbox" name="acepto" />
         <span>Autorizo el tratamiento de mis datos según la <Link href="/tratamiento-de-datos">política de tratamiento de datos</Link>.</span>

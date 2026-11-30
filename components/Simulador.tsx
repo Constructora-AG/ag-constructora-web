@@ -67,7 +67,7 @@ export default function Simulador({ inicial = "aqua", compacto = false }: { inic
           <label htmlFor="sim-ingreso">Ingreso mensual del hogar</label>
           <div className={s.rangoVal}>
             <strong>{pesos(ingreso)}</strong>
-            <span className="mono cota-txt">{numero(ingreso / ECONOMIA.smmlv, 1)} salarios mínimos</span>
+            <span className="mono">{numero(ingreso / ECONOMIA.smmlv, 1)} salarios mínimos</span>
           </div>
           <input id="sim-ingreso" className={s.rango} type="range" min={1_000_000} max={9_000_000} step={50_000}
             value={ingreso} onChange={(e) => setIngreso(+e.target.value)} />
@@ -118,11 +118,11 @@ export default function Simulador({ inicial = "aqua", compacto = false }: { inic
       <div className={s.salida} aria-live="polite">
         <div className={s.hoja}>
           <div className={s.encab}>
-            <span className="mono">Hoja de cálculo · {p.nombre}</span>
-            <span className="mono cota-txt">{p.precioSmmlv} SMMLV = {pesos(r.precio)}</span>
+            <span className="eyebrow">{p.nombre}</span>
+            <span className="mono">{p.precioSmmlv} SMMLV = {pesos(r.precio)}</span>
           </div>
 
-          <p className="mono">Cuota mensual estimada</p>
+          <p className={s.etq}>Cuota mensual estimada</p>
           <p className={s.cuota}>{pesos(r.cuota)}</p>
           <p className={s.veredicto} data-ok={r.viable}>
             {r.faltante > 0
@@ -160,16 +160,16 @@ export default function Simulador({ inicial = "aqua", compacto = false }: { inic
         </div>
 
         <div className={s.cierre}>
-          <p className="mono">Para que el asesor te atienda más rápido</p>
+          <p className={s.etq}>Para que el asesor te atienda más rápido</p>
           <div className={s.extra}>
             <label className="campo">
-              <span className="mono">Eres</span>
+              <span>Eres</span>
               <select value={perfil} onChange={(e) => setPerfil(e.target.value)}>
                 {PERFIL.map((x) => <option key={x}>{x}</option>)}
               </select>
             </label>
             <label className="campo">
-              <span className="mono">Crédito aprobado</span>
+              <span>Crédito aprobado</span>
               <select value={aprobado} onChange={(e) => setAprobado(e.target.value as typeof aprobado)}>
                 <option value="no">No</option>
                 <option value="tramite">En trámite</option>
@@ -177,7 +177,7 @@ export default function Simulador({ inicial = "aqua", compacto = false }: { inic
               </select>
             </label>
           </div>
-          <a className="btn btn--verde" href={waLink(mensaje)} target="_blank" rel="noopener">
+          <a className="btn" href={waLink(mensaje)} target="_blank" rel="noopener">
             <WaIcon /> Enviar mi simulación por WhatsApp
           </a>
           <p className={s.legal}>

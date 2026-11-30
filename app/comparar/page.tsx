@@ -12,13 +12,13 @@ export default function CompararPage() {
   return (
     <>
       <PageHead
-        num="C-03"
-        titulo="Cuadro comparativo"
-        dato="Reservas del Manantial"
+        eyebrow="Reservas del Manantial"
         h1="Compara los proyectos"
-        lead="Elige los proyectos y activa «Mostrar solo diferencias» para ver de un vistazo qué cambia entre uno y otro."
+        lead="Elige los proyectos y activa «Solo diferencias» para ver de un vistazo qué cambia entre uno y otro."
+        foto="/img/hv/fontana-piscina-render.webp"
+        fotoAlt="Piscina de La Fontana Home Club"
       />
-      <section className="section section--tight" style={{ paddingTop: 0 }}>
+      <section className="section">
         <div className="wrap">
           <Comparador />
         </div>

@@ -1,0 +1,64 @@
+/* Bloques compartidos: pasos, municipios, plano. Fotos que cambian dentro de su marco. */
+.on { opacity: 1 !important; }
+
+/* Pasos: el bloque de color de la marca */
+.pasos { display: grid; grid-template-columns: calc(var(--e1) - var(--pad)) minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.panel { background: var(--verde); color: var(--ink); border-radius: 6px; padding: 34px 30px 40px; margin-right: 24px; }
+.panel p { margin: 0 0 22px; font-weight: 600; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
+.panel button { display: grid; grid-template-columns: 46px 1fr; width: 100%; text-align: left; padding: 11px 0; font-size: 20px; opacity: 0.62; transition: opacity 0.25s; }
+.panel button span:first-child { font-size: 14px; font-weight: 500; padding-top: 5px; }
+.panel button[aria-selected="true"], .panel button:hover { opacity: 1; }
+.panel button[aria-selected="true"] span:last-child { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.pasoTxt { padding: 6px 40px 0 calc(var(--pad) * 0.6); display: grid; gap: 20px; align-content: start; justify-items: start; }
+.pasoTxt :global(.eyebrow) { margin: 0; }
+.pasoTxt h3 { font-weight: 300; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
+.pasoTxt p { margin: 0; font-size: 19px; }
+.pasoLinks { display: flex; flex-wrap: wrap; gap: 14px 30px; }
+.pasoFoto { aspect-ratio: 5 / 4; border-radius: 6px; overflow: hidden; position: relative; background: var(--gris); }
+.pasoFoto img, .lugarFoto img, .render img { object-fit: cover; opacity: 0; transition: opacity 0.7s var(--ease); }
+
+/* Municipios */
+.lugar { display: grid; grid-template-columns: 1.1fr 0.9fr; border-bottom: 1px solid var(--line); }
+.lugarFoto { position: relative; aspect-ratio: 16 / 11; overflow: hidden; border-radius: 6px; margin: 34px 34px 34px 0; background: var(--gris); }
+.lugarTxt { border-left: 1px solid var(--line); padding: 34px 0 34px 48px; display: grid; gap: 18px; align-content: start; }
+.lugarTxt :global(.eyebrow) { margin: 0; }
+.lugarNum { font-weight: 300; font-size: 64px; line-height: 1; letter-spacing: -0.03em; margin: 0; }
+.lugarNum small { font-size: 18px; letter-spacing: 0; color: var(--ink-2); margin-left: 10px; }
+.lista { list-style: none; margin: 0; padding: 0; display: grid; }
+.lista li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+.lista li > :last-child { color: var(--ink-2); text-align: right; }
+.lista a { transition: color 0.2s; }
+.lista a:hover { color: var(--verde-osc); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Plano AQUA */
+.plano { display: grid; grid-template-columns: 1.1fr 0.9fr; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.planoSvg { padding: 40px 40px 34px 0; }
+.planoSvg svg { width: 100%; height: auto; }
+.planoSvg polygon { fill: transparent; stroke: transparent; stroke-width: 6; cursor: pointer; transition: fill 0.25s, stroke 0.25s; outline: none; }
+.planoSvg polygon:hover, .planoSvg polygon:focus-visible { fill: rgba(125, 185, 40, 0.14); }
+.planoSvg polygon.on { fill: rgba(125, 185, 40, 0.22); stroke: var(--verde-osc); stroke-dasharray: 18 10; }
+.pista { font-size: 14px; color: var(--ink-2); margin: 10px 0 0; }
+.ficha { border-left: 1px solid var(--line); padding: 40px 0 40px 48px; display: grid; gap: 18px; align-content: start; justify-items: start; }
+.render { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; background: var(--gris); }
+.fichaNombre { font-weight: 300; font-size: 40px; line-height: 1.1; margin: 0 0 8px; }
+.fichaNota { margin: 0; color: var(--ink-2); }
+.med { display: flex; gap: 36px; margin: 0; }
+.med dt { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+.med dd { margin: 4px 0 0; font-size: 24px; }
+
+@media (max-width: 1100px) {
+  .lugar, .plano { grid-template-columns: 1fr; }
+  .lugarFoto { margin: 24px 0; }
+  .planoSvg { padding: 24px 0; }
+  .lugarTxt, .ficha { border-left: 0; padding: 0 0 34px; }
+  .pasos { grid-template-columns: 1fr 1fr; }
+  .panel { grid-column: 1 / -1; margin: 0 0 32px; }
+  .pasoTxt { padding-left: 0; }
+}
+@media (max-width: 700px) {
+  .pasos { grid-template-columns: 1fr; }
+  .pasoFoto { margin-top: 28px; }
+  .pasoTxt { padding-right: 0; }
+  .med { gap: 22px; }
+  .lugarNum { font-size: 52px; }
+}

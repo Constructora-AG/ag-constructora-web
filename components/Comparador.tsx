@@ -61,7 +61,7 @@ export default function Comparador() {
     <div className={s.comp}>
       <div className={s.controles}>
         <fieldset className={s.elige}>
-          <legend className="mono">Compara entre 2 y 4 proyectos</legend>
+          <legend>Compara entre 2 y 4 proyectos</legend>
           <div className="chips">
             {CANDIDATOS.map((p) => (
               <label key={p.slug} className="chip">
@@ -74,7 +74,7 @@ export default function Comparador() {
         <label className={s.switch}>
           <input type="checkbox" checked={soloDif} onChange={(e) => setSoloDif(e.target.checked)} />
           <span aria-hidden />
-          Mostrar solo diferencias
+          Solo diferencias
         </label>
       </div>
 
@@ -104,7 +104,7 @@ export default function Comparador() {
                 <th scope="row">{l}</th>
                 {cols.map((p) => (
                   <td key={p.slug} className={s.check} data-si={tiene(p, k)}>
-                    {tiene(p, k) ? <span aria-label="Sí">●</span> : <span aria-label="No">—</span>}
+                    {tiene(p, k) ? <span aria-label="Sí">✓</span> : <span aria-label="No">—</span>}
                   </td>
                 ))}
               </tr>

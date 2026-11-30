@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Cajetin, PageHead, ProyectoCard } from "@/components/ui";
-import { PROYECTOS, TOTALES } from "@/lib/proyectos";
+import { Cab, CuadroAreas, Flecha, PageHead, ProyectoCard } from "@/components/ui";
+import { PROYECTOS, TOTALES, m2Construidos } from "@/lib/proyectos";
 import { numero } from "@/lib/site";
+import s from "../paginas.module.css";
 
 export const metadata: Metadata = {
   title: "Proyectos de vivienda en Soledad y el Atlántico",
@@ -14,37 +14,47 @@ export default function Proyectos() {
   const venta = PROYECTOS.filter((p) => p.estado === "en-venta" || p.estado === "en-obra");
   const comercial = PROYECTOS.filter((p) => p.estado === "comercial");
   const hechos = PROYECTOS.filter((p) => p.estado === "entregado");
+  const vivienda = PROYECTOS.filter((p) => p.tipo !== "Comercial");
   return (
     <>
       <PageHead
-        num="P-00"
-        titulo="Índice de proyectos"
-        dato={`${TOTALES.proyectos} proyectos · ${numero(TOTALES.viviendas)} viviendas`}
+        eyebrow={`${TOTALES.proyectos} proyectos · ${numero(TOTALES.viviendas)} viviendas`}
         h1="Proyectos"
         lead="Tres conjuntos en venta en Reservas del Manantial, un centro comercial en la Calle 63 y cuatro proyectos ya entregados en el Atlántico y el Magdalena."
+        foto="/img/hv/manantial-aereo.webp"
+        fotoAlt="Vista aérea de Reservas del Manantial en Soledad"
       >
-        <Link href="/comparar" className="link-cota">Comparar proyectos en venta →</Link>
+        <Flecha href="/comparar" claro>Comparar los proyectos en venta</Flecha>
       </PageHead>
 
-      <section className="section section--tight" style={{ paddingTop: 0 }}>
+      <section className="section">
         <div className="wrap">
-          <Cajetin num="P-01" titulo="En venta" dato="Reservas del Manantial · Soledad" />
-          <div className="grid-3">{venta.map((p, i) => <ProyectoCard key={p.slug} p={p} n={i + 1} />)}</div>
+          <Cab eyebrow="En venta" titulo="Reservas del Manantial, Soledad" />
+          <div className="grid-3">{venta.map((p) => <ProyectoCard key={p.slug} p={p} />)}</div>
         </div>
       </section>
 
-      <section className="section section--tight">
+      <section className="section">
         <div className="wrap">
-          <Cajetin num="P-02" titulo="Comercial" dato="Calle 63 · Soledad" />
-          <div className="grid-3">{comercial.map((p) => <ProyectoCard key={p.slug} p={p} />)}</div>
+          <Cab eyebrow="Comercial" titulo="Locales sobre la Calle 63" />
+          {comercial.map((p) => (
+            <div key={p.slug} className={s.ancho}><ProyectoCard p={p} grande /></div>
+          ))}
         </div>
       </section>
 
-      <section className="section section--tight">
+      <section className="section">
         <div className="wrap">
-          <Cajetin num="P-03" titulo="Entregados" dato={`${hechos.reduce((a, p) => a + (p.unidades ?? 0), 0)} viviendas`} />
-          <div className="grid-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
-            {hechos.map((p) => <ProyectoCard key={p.slug} p={p} />)}
+          <Cab eyebrow="Entregados" titulo={`${numero(hechos.reduce((a, p) => a + (p.unidades ?? 0), 0))} familias ya viven en nuestras obras`} />
+          <div className={s.cuatro}>{hechos.map((p) => <ProyectoCard key={p.slug} p={p} />)}</div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <Cab eyebrow="Cuadro de áreas" titulo="Proyecto por proyecto" />
+          <div className="desde-eje" data-reveal>
+            <CuadroAreas filas={vivienda} totalUnidades={TOTALES.viviendas} totalM2={vivienda.reduce((a, p) => a + m2Construidos(p), 0)} />
           </div>
         </div>
       </section>

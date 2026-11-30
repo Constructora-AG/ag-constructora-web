@@ -14,21 +14,19 @@ export const metadata: Metadata = {
 export default function Blog() {
   return (
     <>
-      <PageHead num="B-00" titulo="Blog" dato={`${POSTS.length} artículos`} h1="Blog"
-        lead="Lo que necesitas saber antes de comprar: subsidios, crédito y cada paso del proceso." />
-      <section className="section section--tight" style={{ paddingTop: 0 }}>
+      <PageHead eyebrow={`${POSTS.length} artículos`} h1="Antes de comprar"
+        lead="Lo que necesitas saber sobre subsidios, crédito y cada paso del proceso de compra." />
+      <section className="section">
         <div className="wrap">
           <ul className={s.lista}>
             {POSTS.map((p) => (
               <li key={p.slug} data-reveal>
                 <Link href={`/blog/${p.slug}`} className={s.item}>
-                  <div className={s.img}><Image src={p.imagen} alt="" fill sizes="(max-width: 900px) 100vw, 33vw" /></div>
-                  <div className={s.txt}>
-                    <span className="mono cota-txt">{p.categoria}</span>
-                    <h2 className="display d-s">{p.titulo}</h2>
-                    <p>{p.resumen}</p>
-                    <span className="link-cota">Leer →</span>
-                  </div>
+                  <span className={s.img}><Image src={p.imagen} alt="" fill sizes="(max-width: 900px) 100vw, 33vw" /></span>
+                  <span className="eyebrow">{p.categoria}</span>
+                  <h2 className={s.titulo}>{p.titulo}</h2>
+                  <p className={s.resumen}>{p.resumen}</p>
+                  <span className="flecha">Leer <svg viewBox="0 0 36 12" aria-hidden><path d="M0 6h34M28 1l6 5-6 5" /></svg></span>
                 </Link>
               </li>
             ))}

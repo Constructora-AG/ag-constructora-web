@@ -4,47 +4,80 @@ import { ESTADO_LABEL, m2Construidos, type Proyecto } from "@/lib/proyectos";
 import { ECONOMIA, SITE, numero, pesos } from "@/lib/site";
 import s from "./ui.module.css";
 
-/** Título de sección: texto simple con una línea fina debajo. `num` se conserva por compatibilidad y no se muestra. */
-export function Cajetin({ titulo, dato }: { num?: string; titulo: string; dato?: string }) {
+/** Flecha larga: el enlace de acción del sitio. Abre en otra pestaña si es externo o un PDF. */
+export function Flecha({ href, children, claro, className = "" }: { href: string; children: React.ReactNode; claro?: boolean; className?: string }) {
+  const cls = `flecha ${claro ? "flecha--claro" : ""} ${className}`;
+  const svg = (
+    <svg viewBox="0 0 36 12" aria-hidden>
+      <path d="M0 6h34M28 1l6 5-6 5" />
+    </svg>
+  );
+  if (/^(https?:|mailto:|tel:)/.test(href) || href.endsWith(".pdf")) {
+    return <a className={cls} href={href} target="_blank" rel="noopener">{children} {svg}</a>;
+  }
+  return <Link className={cls} href={href}>{children} {svg}</Link>;
+}
+
+/** Palabra escrita a mano con su trazo verde. Una por página, como mucho. */
+export function Script({ children }: { children: React.ReactNode }) {
   return (
-    <div className="sec-head">
-      <h2 className="display d-m">{titulo}</h2>
-      {dato && <span>{dato}</span>}
+    <span className="script">
+      {children}
+      <svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden>
+        <path d="M4 26 C 70 10, 150 8, 296 18" />
+      </svg>
+    </span>
+  );
+}
+
+/** Cabecera de sección: rótulo antes del primer eje, título después. */
+export function Cab({ eyebrow, titulo, sub, lado, as = "h2", parrafo }: { eyebrow?: string; titulo: React.ReactNode; sub?: React.ReactNode; lado?: React.ReactNode; as?: "h1" | "h2"; parrafo?: boolean }) {
+  const H = as;
+  return (
+    <div className="cab" data-reveal>
+      {eyebrow ? <p className="eyebrow">{eyebrow}</p> : <span />}
+      <H className={`titulo ${parrafo ? "titulo--parrafo" : ""}`}>{titulo}</H>
+      {lado && <div className="cab__lado">{lado}</div>}
+      {sub && <p className="cab__sub">{sub}</p>}
     </div>
   );
 }
 
 export function Sello({ p }: { p: Proyecto }) {
   const cls = p.estado === "en-obra" ? "sello sello--obra" : p.estado === "entregado" ? "sello sello--entregado" : "sello";
-  return <span className={cls}>{ESTADO_LABEL[p.estado]}</span>;
+  const tipo = p.tipo === "Comercial" ? "Locales" : p.tipo;
+  return <span className={cls}>{tipo} · {ESTADO_LABEL[p.estado]}</span>;
 }
 
-export function ProyectoCard({ p }: { p: Proyecto; n?: number }) {
+/** Dato corto de un proyecto para las tarjetas. */
+export function datosProyecto(p: Proyecto) {
+  if (p.tipo === "Comercial") return p.resumen;
+  const partes = [
+    p.unidades ? `${numero(p.unidades)} ${p.municipio === "Soledad" ? "apartamentos" : "casas"}` : null,
+    p.areas ? `${p.areas.map((a) => numero(a, a % 1 ? 2 : 0)).join(" y ")} m²` : null,
+    p.precioSmmlv && p.estado !== "entregado" ? `desde ${pesos(p.precioSmmlv * ECONOMIA.smmlv)}` : p.municipio,
+  ];
+  return partes.filter(Boolean).join(" · ");
+}
+
+export function ProyectoCard({ p, grande, img }: { p: Proyecto; grande?: boolean; img?: string }) {
   return (
-    <article className={s.card} data-reveal>
-      <Link href={`/proyectos/${p.slug}`} className={s.cardLink}>
-        <div className={s.cardImg}>
-          <Image src={p.portada} alt={`${p.nombre}`} fill sizes="(max-width: 900px) 100vw, 33vw" />
-        </div>
-        <div className={s.cardBody}>
-          <div className={s.cardMeta}>
-            <Sello p={p} />
-            <span className="mono">{p.tipo === "Comercial" ? "Comercial" : `${p.tipo} · ${p.municipio}`}</span>
-          </div>
-          <h3 className="display d-m">{p.corto}</h3>
-          <p className={s.resumen}>{p.resumen}</p>
-          <dl className={s.mini}>
-            {p.areas && <div><dt>Área</dt><dd>{p.areas.map((a) => numero(a, a % 1 ? 2 : 0)).join(" y ")} m²</dd></div>}
-            {p.alcobas && <div><dt>Alcobas</dt><dd>{p.alcobas}</dd></div>}
-            {p.precioSmmlv && <div><dt>Desde</dt><dd>{pesos(p.precioSmmlv * ECONOMIA.smmlv)}</dd></div>}
-          </dl>
-        </div>
-      </Link>
-    </article>
+    <Link href={`/proyectos/${p.slug}`} className={`${s.card} ${grande ? s.grande : ""}`} data-reveal>
+      <span className={s.cardImg}>
+        <Image src={img ?? p.portada} alt={p.nombre} fill sizes={grande ? "(max-width: 1100px) 100vw, 55vw" : "(max-width: 900px) 100vw, 33vw"} />
+      </span>
+      <Sello p={p} />
+      <h3 className={s.nombre}>{p.nombre}</h3>
+      <p className={s.datos}>{datosProyecto(p)}</p>
+      <span className="flecha">
+        Ver {p.corto}
+        <svg viewBox="0 0 36 12" aria-hidden><path d="M0 6h34M28 1l6 5-6 5" /></svg>
+      </span>
+    </Link>
   );
 }
 
-/** Cuadro de áreas: como en un plano, cada proyecto con sus unidades y m². */
+/** Cuadro de áreas: cada proyecto con sus unidades y m². */
 export function CuadroAreas({ filas, totalUnidades, totalM2 }: { filas: Proyecto[]; totalUnidades: number; totalM2: number }) {
   return (
     <div className={s.cuadro} role="region" aria-label="Cuadro de áreas de los proyectos" tabIndex={0}>
@@ -64,7 +97,7 @@ export function CuadroAreas({ filas, totalUnidades, totalM2 }: { filas: Proyecto
             <tr key={p.slug}>
               <th scope="row"><Link href={`/proyectos/${p.slug}`}>{p.nombre}</Link></th>
               <td>{p.municipio}</td>
-              <td><Sello p={p} /></td>
+              <td>{ESTADO_LABEL[p.estado]}</td>
               <td className={s.num}>{p.unidades ? numero(p.unidades) : "20 locales"}</td>
               <td className={s.num}>{m2Construidos(p) ? numero(m2Construidos(p)) : "—"}</td>
             </tr>
@@ -84,30 +117,45 @@ export function CuadroAreas({ filas, totalUnidades, totalM2 }: { filas: Proyecto
 
 export const PASOS = [
   {
-    t: "Visita a la sala de ventas",
-    d: "Ves planos, precios actualizados y el subsidio que aplica a tu caso. Te preguntamos si eres empleado, independiente o pensionado, tu rango de ingresos y si ya tienes un crédito aprobado.",
+    corto: "Visita",
+    t: "Visita la sala de ventas",
+    d: "Ves los planos, el apartamento modelo y los precios del día. Te preguntamos si eres empleado, independiente o pensionado, tu rango de ingresos y si ya tienes un crédito aprobado.",
+    foto: "/img/wp/aqua-living_08.webp",
+    alt: "Sala del apartamento modelo de AQUA",
   },
   {
-    t: "Subsidio Mi Casa Ya",
-    d: "Revisa tu postulación en Mi Casa Ya de Minvivienda y tu grupo en el Sisbén. Si estás afiliado a una caja de compensación, también puedes sumar su subsidio.",
+    corto: "Subsidio",
+    t: "Revisa tu subsidio",
+    d: `Con Sisbén IV entre A1 y C8, Mi Casa Ya da hasta ${ECONOMIA.subsidio.sisbenAltoSmmlv} salarios mínimos; entre C9 y D20, hasta ${ECONOMIA.subsidio.sisbenMedioSmmlv}. Si estás afiliado a una caja de compensación, su subsidio puede sumar.`,
+    foto: "/img/wp/fontana-torre-11.webp",
+    alt: "Sala y comedor del apartamento modelo de La Fontana",
     links: [
-      { l: "Mi Casa Ya ↗", h: SITE.miCasaYa },
-      { l: "Consultar Sisbén ↗", h: SITE.sisben },
+      { l: "Mi Casa Ya", h: SITE.miCasaYa },
+      { l: "Consultar Sisbén", h: SITE.sisben },
     ],
   },
   {
-    t: "Crédito",
-    d: "Si ya tienes un crédito aprobado, cuéntanoslo al agendar la visita. Si está en trámite, también lo tenemos en cuenta.",
+    corto: "Crédito",
+    t: "Asegura el crédito",
+    d: "Si ya tienes un crédito aprobado, cuéntanoslo al agendar la visita. Si está en trámite, también lo tenemos en cuenta. Puedes sumar tus cesantías a la cuota inicial.",
+    foto: "/img/wp/aqua-living_05.webp",
+    alt: "Comedor y cocina de AQUA",
   },
   {
-    t: "Separación",
-    d: "Conoce tu apartamento antes de separarlo. El proceso completo está en el ABC de la compra.",
-    links: [{ l: "ABC de la compra (PDF) ↗", h: SITE.abcCompra }],
+    corto: "Separación",
+    t: "Separa tu apartamento",
+    d: "Conoce tu apartamento, elige torre y piso y firma la separación. El paso a paso completo está en el ABC de la compra.",
+    foto: "/img/wp/aqua-bedroom_03_01.webp",
+    alt: "Alcoba principal de AQUA",
+    links: [{ l: "ABC de la compra (PDF)", h: SITE.abcCompra }],
   },
   {
-    t: "Seguimiento y entrega",
-    d: "Después de comprar, sigues tu proceso en el Portal clientes de AG Constructora hasta el día de la entrega.",
-    links: [{ l: "Portal clientes ↗", h: SITE.portalClientes }],
+    corto: "Entrega",
+    t: "Recibe tus llaves",
+    d: "Después de comprar sigues tu proceso en el Portal clientes de AG Constructora hasta el día de la entrega.",
+    foto: "/img/visita-llave.webp",
+    alt: "Entrega de llaves de un apartamento",
+    links: [{ l: "Portal clientes", h: SITE.portalClientes }],
   },
 ];
 
@@ -134,27 +182,6 @@ export const FAQ = [
   },
 ];
 
-export function Pasos() {
-  return (
-    <ol className={s.pasos}>
-      {PASOS.map((p, i) => (
-        <li key={p.t} data-reveal>
-          <span className={s.pasoN}>{i + 1}</span>
-          <h3 className="display d-s">{p.t}</h3>
-          <p>{p.d}</p>
-          {p.links && (
-            <div className={s.pasoLinks}>
-              {p.links.map((l) => (
-                <a key={l.h} href={l.h} target="_blank" rel="noopener" className="link-cota">{l.l}</a>
-              ))}
-            </div>
-          )}
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 export function Faq() {
   return (
     <div className={s.faq}>
@@ -168,15 +195,30 @@ export function Faq() {
   );
 }
 
-export function PageHead({ h1, lead, children }: { num: string; titulo: string; dato?: string; h1: React.ReactNode; lead?: React.ReactNode; children?: React.ReactNode }) {
+/**
+ * Cabecera de página: bloque oscuro con la obra de fondo (si hay foto),
+ * el texto arranca en el primer eje. El encabezado se vuelve blanco al pasarla.
+ */
+export function PageHead({ eyebrow, h1, lead, foto, fotoAlt = "", children }: { eyebrow?: string; h1: React.ReactNode; lead?: React.ReactNode; foto?: string; fotoAlt?: string; children?: React.ReactNode }) {
   return (
-    <section className={s.head}>
-      <div className="wrap">
-        <div className={s.headGrid}>
-          <h1 className="display d-xl">{h1}</h1>
-          {lead && <div className={s.headLead}>{typeof lead === "string" ? <p className="lead">{lead}</p> : lead}{children}</div>}
+    <section className={`${s.head} ${foto ? s.conFoto : ""}`} data-hero>
+      {foto && (
+        <div className={s.headFoto}>
+          <Image src={foto} alt={fotoAlt} fill priority sizes="100vw" />
         </div>
+      )}
+      <div className={s.headEjes} aria-hidden><i /><i /></div>
+      <div className={s.headTxt}>
+        {eyebrow && <p className={`eyebrow ${s.entra}`}>{eyebrow}</p>}
+        <h1 className={s.entra}>{h1}</h1>
+        {lead && <div className={`${s.headLead} ${s.entra}`}>{typeof lead === "string" ? <p>{lead}</p> : lead}</div>}
+        {children && <div className={`${s.headAcc} ${s.entra}`}>{children}</div>}
       </div>
     </section>
   );
+}
+
+/** Compatibilidad: cabecera simple de sección. */
+export function Cajetin({ titulo, dato }: { num?: string; titulo: string; dato?: string }) {
+  return <Cab eyebrow={dato} titulo={titulo} />;
 }
