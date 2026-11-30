@@ -95,9 +95,9 @@ export default function PlanoAqua({ idPrefix, conRenders, activo, interactivo, o
               y={e.label[1]}
               textAnchor="middle"
               fontFamily="var(--f-display)"
-              fontWeight="800"
-              fontSize={e.id === "balcon" || e.id === "labores" ? 26 : 34}
-              style={{ fontStretch: "125%", textTransform: "uppercase" }}
+              fontWeight="700"
+              fontSize={e.id === "balcon" || e.id === "labores" ? 28 : 34}
+              style={{ fontStretch: "100%" }}
               fill="var(--grafito)"
               stroke="var(--blanco)"
               strokeWidth="9"

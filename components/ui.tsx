@@ -4,13 +4,12 @@ import { ESTADO_LABEL, m2Construidos, type Proyecto } from "@/lib/proyectos";
 import { ECONOMIA, SITE, numero, pesos } from "@/lib/site";
 import s from "./ui.module.css";
 
-/** Encabezado de lámina: número de plano, título y un dato verificable. */
-export function Cajetin({ num, titulo, dato }: { num: string; titulo: string; dato?: string }) {
+/** Título de sección: texto simple con una línea fina debajo. `num` se conserva por compatibilidad y no se muestra. */
+export function Cajetin({ titulo, dato }: { num?: string; titulo: string; dato?: string }) {
   return (
-    <div className="cajetin" data-reveal="line">
-      <span className="cajetin__num">{num}</span>
-      <span className="cajetin__tit">{titulo}</span>
-      {dato && <span className="cajetin__dato">{dato}</span>}
+    <div className="sec-head">
+      <h2 className="display d-m">{titulo}</h2>
+      {dato && <span>{dato}</span>}
     </div>
   );
 }
@@ -20,27 +19,25 @@ export function Sello({ p }: { p: Proyecto }) {
   return <span className={cls}>{ESTADO_LABEL[p.estado]}</span>;
 }
 
-export function ProyectoCard({ p, n }: { p: Proyecto; n?: number }) {
+export function ProyectoCard({ p }: { p: Proyecto; n?: number }) {
   return (
     <article className={s.card} data-reveal>
       <Link href={`/proyectos/${p.slug}`} className={s.cardLink}>
-        <div className={`${s.cardImg} marco`}>
+        <div className={s.cardImg}>
           <Image src={p.portada} alt={`${p.nombre}`} fill sizes="(max-width: 900px) 100vw, 33vw" />
-          <div className={s.cardSello}><Sello p={p} /></div>
         </div>
         <div className={s.cardBody}>
-          <p className="mono cota-txt">
-            {n !== undefined && `${String(n).padStart(2, "0")} · `}
-            {p.tipo === "Comercial" ? "Comercial" : `${p.tipo} · ${p.municipio}`}
-          </p>
+          <div className={s.cardMeta}>
+            <Sello p={p} />
+            <span className="mono">{p.tipo === "Comercial" ? "Comercial" : `${p.tipo} · ${p.municipio}`}</span>
+          </div>
           <h3 className="display d-m">{p.corto}</h3>
           <p className={s.resumen}>{p.resumen}</p>
           <dl className={s.mini}>
-            {p.areas && <div><dt>Área</dt><dd>{p.areas.map((a) => numero(a, a % 1 ? 2 : 0)).join(" · ")} m²</dd></div>}
+            {p.areas && <div><dt>Área</dt><dd>{p.areas.map((a) => numero(a, a % 1 ? 2 : 0)).join(" y ")} m²</dd></div>}
             {p.alcobas && <div><dt>Alcobas</dt><dd>{p.alcobas}</dd></div>}
             {p.precioSmmlv && <div><dt>Desde</dt><dd>{pesos(p.precioSmmlv * ECONOMIA.smmlv)}</dd></div>}
           </dl>
-          <span className="link-cota">Ver proyecto →</span>
         </div>
       </Link>
     </article>
@@ -141,8 +138,8 @@ export function Pasos() {
   return (
     <ol className={s.pasos}>
       {PASOS.map((p, i) => (
-        <li key={p.t} data-reveal style={{ transitionDelay: `${i * 80}ms` }}>
-          <span className={s.pasoN}>{i + 1}.0</span>
+        <li key={p.t} data-reveal>
+          <span className={s.pasoN}>{i + 1}</span>
           <h3 className="display d-s">{p.t}</h3>
           <p>{p.d}</p>
           {p.links && (
@@ -171,11 +168,10 @@ export function Faq() {
   );
 }
 
-export function PageHead({ num, titulo, dato, h1, lead, children }: { num: string; titulo: string; dato?: string; h1: React.ReactNode; lead?: React.ReactNode; children?: React.ReactNode }) {
+export function PageHead({ h1, lead, children }: { num: string; titulo: string; dato?: string; h1: React.ReactNode; lead?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <section className={s.head}>
       <div className="wrap">
-        <Cajetin num={num} titulo={titulo} dato={dato} />
         <div className={s.headGrid}>
           <h1 className="display d-xl">{h1}</h1>
           {lead && <div className={s.headLead}>{typeof lead === "string" ? <p className="lead">{lead}</p> : lead}{children}</div>}

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Atkinson_Hyperlegible, IBM_Plex_Mono } from "next/font/google";
+import { Archivo, IBM_Plex_Mono, Public_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import Header from "@/components/Header";
@@ -8,7 +8,7 @@ import Motion from "@/components/Motion";
 import WhatsAppFlotante from "@/components/WhatsAppFlotante";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
-const atkinson = Atkinson_Hyperlegible({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-atkinson", display: "swap" });
+const publicSans = Public_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono", display: "swap" });
 
 export const metadata: Metadata = {
@@ -34,7 +34,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-CO" className={`${archivo.variable} ${atkinson.variable} ${plex.variable}`}>
+    <html lang="es-CO" className={`${archivo.variable} ${publicSans.variable} ${plex.variable}`}>
       <body>
         <a className="skip" href="#contenido">Saltar al contenido</a>
         <Header />

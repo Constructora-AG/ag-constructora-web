@@ -4,123 +4,135 @@ import HeroPlano from "@/components/HeroPlano";
 import MapaManantial from "@/components/MapaManantial";
 import PlanoExplorer from "@/components/PlanoExplorer";
 import Simulador from "@/components/Simulador";
-import { Cajetin, CuadroAreas, Faq, Pasos, ProyectoCard } from "@/components/ui";
-import { PROYECTOS, TOTALES, construidos, proyecto } from "@/lib/proyectos";
+import { CuadroAreas, Faq, Pasos, Sello } from "@/components/ui";
+import { PROYECTOS, TOTALES, construidos, m2Construidos, proyecto } from "@/lib/proyectos";
 import { ECONOMIA, numero, pesos, waLink } from "@/lib/site";
-import { m2Construidos } from "@/lib/proyectos";
 import s from "./home.module.css";
 
 export default function Home() {
   const venta = ["aqua", "la-fontana", "cascada-real"].map((x) => proyecto(x)!);
   const vivienda = PROYECTOS.filter((p) => p.tipo !== "Comercial");
+  const entregados = construidos();
   const plaza = proyecto("plaza-63")!;
 
   return (
     <>
       <HeroPlano />
 
-      {/* A-01 · En venta */}
+      {/* Proyectos en venta: filas alternadas, la foto manda */}
       <section className="section" id="proyectos">
         <div className="wrap">
-          <Cajetin num="A-01" titulo="Proyectos en venta" dato="Reservas del Manantial · Soledad" />
-          <div className={s.intro}>
-            <h2 className="display d-l" data-reveal>Tres conjuntos,<br />uno al lado del otro</h2>
-            <p className="lead muted" data-reveal>
-              AQUA, La Fontana y Cascada Real comparten el mismo macroproyecto en El Manantial, el sector de mayor
-              crecimiento de Soledad. Elige por área, número de alcobas y zonas comunes.
-            </p>
+          <div className="sec-head">
+            <h2 className="display d-l">Proyectos en venta</h2>
+            <Link href="/comparar" className="link-cota">Compararlos lado a lado</Link>
           </div>
-          <div className="grid-3">
-            {venta.map((p, i) => <ProyectoCard key={p.slug} p={p} n={i + 1} />)}
-          </div>
-          <div className={s.bandaComparar} data-reveal>
-            <p className="display d-s">¿No sabes cuál elegir?</p>
-            <Link href="/comparar" className="btn btn--linea">Comparar los tres lado a lado</Link>
+          <div className={s.filas}>
+            {venta.map((p) => (
+              <article key={p.slug} className={s.fila} data-reveal>
+                <Link href={`/proyectos/${p.slug}`} className={s.filaImg} aria-label={`Ver ${p.nombre}`}>
+                  <Image src={p.portada} alt={p.nombre} fill sizes="(max-width: 900px) 100vw, 58vw" />
+                </Link>
+                <div className={s.filaTxt}>
+                  <Sello p={p} />
+                  <h3 className="display d-l"><Link href={`/proyectos/${p.slug}`}>{p.nombre}</Link></h3>
+                  <p className="muted">{p.descripcion[0]}</p>
+                  <dl className={s.datos}>
+                    <div><dt>Área</dt><dd className="medida">{p.areas?.map((a) => numero(a, a % 1 ? 2 : 0)).join(" y ")} m²</dd></div>
+                    <div><dt>Alcobas</dt><dd>{p.alcobas}</dd></div>
+                    <div><dt>Apartamentos</dt><dd>{p.unidades}</dd></div>
+                    <div><dt>Precio</dt><dd>{p.precioSmmlv ? `desde ${pesos(p.precioSmmlv * ECONOMIA.smmlv)}` : "consultar"}</dd></div>
+                  </dl>
+                  <Link href={`/proyectos/${p.slug}`} className="link-cota">Ver {p.corto}</Link>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* A-02 · Macroproyecto */}
-      <section className="section section--ink">
+      {/* Macroproyecto: foto aérea a sangre */}
+      <section className={`section section--ink ${s.macro}`}>
         <div className="wrap">
-          <Cajetin num="A-02" titulo="Implantación del macroproyecto" dato="1.200 viviendas en 3 conjuntos" />
-          <div className={s.intro}>
-            <h2 className="display d-l" data-reveal>Reservas del Manantial,<br />la nueva Soledad</h2>
-            <p className="lead muted" data-reveal>
-              Tres conjuntos cerrados de vivienda de interés social y una zona comercial, cerca del C.C. Nuestro Atlántico,
-              con transporte local e intermunicipal y parques con zonas verdes. Pasa el cursor o toca cada conjunto.
+          <div className={s.macroHead}>
+            <h2 className="display d-l">Reservas del Manantial</h2>
+            <p className="lead muted">
+              Los tres conjuntos están uno al lado del otro en El Manantial, al norte de Soledad, cerca del C.C. Nuestro
+              Atlántico y del Portal de Soledad de Transmetro. Toca cada conjunto en la foto.
             </p>
           </div>
+        </div>
+        <div className={s.sangre}>
           <MapaManantial />
         </div>
       </section>
 
-      {/* A-03 · Explorador */}
+      {/* Planta tipo */}
       <section className="section">
         <div className="wrap">
-          <Cajetin num="A-03" titulo="Planta tipo · AQUA" dato="46 m² · 9 espacios" />
-          <div className={s.intro}>
-            <h2 className="display d-l" data-reveal>Recorre el<br />apartamento</h2>
-            <p className="lead muted" data-reveal>
-              Este es el plano real de AQUA. Elige un espacio para ver sus medidas y cómo se ve amoblado en los renders del proyecto.
+          <div className={s.macroHead}>
+            <h2 className="display d-l">Así es un apartamento de AQUA</h2>
+            <p className="lead muted">
+              El plano real, con las medidas de cada espacio. Elige la sala, la cocina o una alcoba para ver cómo se ve
+              amoblada.
             </p>
           </div>
           <PlanoExplorer />
         </div>
       </section>
 
-      {/* A-04 · Simulador */}
+      {/* Simulador */}
       <section className="section section--paper" id="simulador">
         <div className="wrap">
-          <Cajetin num="A-04" titulo="Cálculo de cuota" dato={`SMMLV ${ECONOMIA.anio}: ${pesos(ECONOMIA.smmlv)}`} />
-          <div className={s.intro}>
-            <h2 className="display d-l" data-reveal>¿Cuánto pagarías<br />al mes?</h2>
-            <p className="lead muted" data-reveal>
-              Mueve tus ingresos, tu grupo del Sisbén y tu ahorro. Te mostramos cuánto cubre el subsidio, cuánto presta el
-              banco y la cuota estimada. Cuando estés listo, envíanos la simulación por WhatsApp.
-            </p>
+          <div className="sec-head">
+            <h2 className="display d-l">Calcula tu cuota</h2>
+            <span>Con el salario mínimo {ECONOMIA.anio}: {pesos(ECONOMIA.smmlv)}</span>
           </div>
           <Simulador />
         </div>
       </section>
 
-      {/* A-05 · Construidos */}
-      <section className="section section--ink">
+      {/* Entregados */}
+      <section className="section">
         <div className="wrap">
-          <Cajetin num="A-05" titulo="Cuadro de áreas" dato={`${numero(TOTALES.viviendas)} viviendas · 7 proyectos`} />
-          <div className={s.intro}>
-            <h2 className="display d-l" data-reveal>Ya hay familias<br />viviendo aquí</h2>
-            <p className="lead muted" data-reveal>
-              Siete proyectos de vivienda en Soledad, Sabanagrande, Galapa y Santa Marta. Cuatro ya están entregados.
+          <div className={s.entregadosHead}>
+            <h2 className="display d-l">Proyectos entregados</h2>
+            <p className="lead muted">
+              {numero(entregados.reduce((a, p) => a + (p.unidades ?? 0), 0))} viviendas entregadas en Soledad, Sabanagrande,
+              Galapa y Santa Marta.
             </p>
           </div>
-          <CuadroAreas filas={vivienda} totalUnidades={TOTALES.viviendas} totalM2={vivienda.reduce((a, p) => a + m2Construidos(p), 0)} />
-          <div className={s.tira}>
-            {construidos().map((p) => (
-              <Link key={p.slug} href={`/proyectos/${p.slug}`} className={`${s.tiraItem} marco`}>
-                <Image src={p.portada} alt={p.nombre} fill sizes="(max-width: 900px) 50vw, 25vw" />
-                <span><b>{p.corto}</b><i className="mono">{p.municipio}</i></span>
-              </Link>
-            ))}
-          </div>
+        </div>
+        <div className={s.tira}>
+          {entregados.map((p) => (
+            <Link key={p.slug} href={`/proyectos/${p.slug}`} className={s.tiraItem}>
+              <span className={s.tiraImg}><Image src={p.portada} alt={p.nombre} fill sizes="(max-width: 900px) 80vw, 25vw" /></span>
+              <b>{p.corto}</b>
+              <span className="mono">{p.municipio} · {p.unidades} {p.tipo === "VIS" ? "apartamentos" : "casas"}</span>
+            </Link>
+          ))}
+        </div>
+        <div className="wrap">
+          <details className={s.cuadroDet}>
+            <summary>Ver las {numero(TOTALES.viviendas)} viviendas proyecto por proyecto</summary>
+            <CuadroAreas filas={vivienda} totalUnidades={TOTALES.viviendas} totalM2={vivienda.reduce((a, p) => a + m2Construidos(p), 0)} />
+          </details>
         </div>
       </section>
 
-      {/* A-06 · Plaza 63 */}
-      <section className="section">
+      {/* Plaza 63: foto a sangre, texto debajo */}
+      <section className={s.plaza}>
+        <div className={s.plazaImg}>
+          <Image src="/img/hv/plaza63-aereo.webp" alt="Vista aérea de Plaza 63 en la Calle 63 de Soledad" fill sizes="100vw" />
+        </div>
         <div className="wrap">
-          <Cajetin num="A-06" titulo="Proyecto comercial" dato="Calle 63 · Prolongación Av. Murillo" />
-          <div className={s.plaza}>
-            <div className={`${s.plazaImg} marco`}>
-              <Image src="/img/hv/plaza63-aereo.webp" alt="Vista aérea de Plaza 63" fill sizes="(max-width: 900px) 100vw, 55vw" />
+          <div className={s.plazaTxt}>
+            <div>
+              <Sello p={plaza} />
+              <h2 className="display d-l">Plaza 63</h2>
             </div>
-            <div className={s.plazaTxt}>
-              <span className="sello">Etapa comercial</span>
-              <h2 className="display d-l" data-reveal>Plaza 63, centro de conveniencia</h2>
-              <p className="muted">{plaza.descripcion[0]}</p>
-              <dl className={s.plazaCifras}>
-                {plaza.cifras.map((c) => <div key={c.etiqueta}><dt>{c.valor}</dt><dd className="mono">{c.etiqueta}</dd></div>)}
-              </dl>
+            <div>
+              <p className="lead">{plaza.descripcion[0]}</p>
+              <p className="muted">20 locales, 3 islas, cajero y estación de servicio Primax, con D1 como almacén ancla.</p>
               <div className={s.ctaRow}>
                 <Link href="/proyectos/plaza-63" className="btn">Ver Plaza 63</Link>
                 <a href={waLink("Hola, quiero información sobre los locales de Plaza 63.")} className="btn btn--linea" target="_blank" rel="noopener">Preguntar por un local</a>
@@ -130,11 +142,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* A-07 · Cómo comprar */}
-      <section className="section section--tight">
+      {/* Cómo comprar */}
+      <section className="section">
         <div className="wrap">
-          <Cajetin num="A-07" titulo="Cómo compras tu vivienda" dato="5 pasos" />
-          <h2 className="display d-l" data-reveal style={{ marginBottom: 40 }}>De la visita<br />a las llaves</h2>
+          <div className="sec-head">
+            <h2 className="display d-l">Cómo comprar</h2>
+            <Link href="/como-comprar" className="link-cota">Guía completa</Link>
+          </div>
           <Pasos />
           <div className={s.faqWrap}>
             <h3 className="display d-m">Preguntas antes de separar</h3>

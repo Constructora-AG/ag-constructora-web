@@ -11,14 +11,10 @@ export default function Footer() {
     <footer className={s.footer}>
       <div className="wrap">
         <div className={s.cta}>
-          <p className="display d-l">
-            Ven a ver tu
-            <br />
-            apartamento
-          </p>
+          <p className="display d-l">Agenda tu visita a la sala de ventas</p>
           <div className={s.ctaAcc}>
             <p className="muted">
-              En la sala de ventas ves planos, precios actualizados y el subsidio que aplica a tu caso.
+              Ves los planos, el apartamento modelo, los precios actualizados y el subsidio que aplica a tu caso.
             </p>
             <a href={waLink()} className="btn btn--verde" target="_blank" rel="noopener">
               Agendar visita por WhatsApp
@@ -57,33 +53,20 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Rótulo de plano */}
-        <div className={s.rotulo}>
-          <div className={s.celLogo}>
-            <Image src="/img/ag-logo-claro.png" alt="AG Constructora" width={96} height={65} />
-          </div>
-          <div className={s.cel}>
-            <span>Sala de ventas</span>
-            {SITE.direccion}, {SITE.ciudad}
-          </div>
-          <div className={s.cel}>
-            <span>Teléfonos</span>
-            {SITE.telefonos.map((t) => (
-              <a key={t} href={`tel:${t.replace(/\s/g, "")}`}>{t}</a>
+        <div className={s.base}>
+          <Image src="/img/ag-logo-claro.png" alt="AG Constructora" width={72} height={49} />
+          <p>
+            Sala de ventas: {SITE.direccion}, {SITE.ciudad}
+            <br />
+            {SITE.telefonos.map((t, i) => (
+              <span key={t}>{i > 0 && " · "}<a href={`tel:${t.replace(/\s/g, "")}`}>{t}</a></span>
             ))}
-          </div>
-          <div className={s.cel}>
-            <span>Correo</span>
-            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-          </div>
-          <div className={s.cel}>
-            <span>Legal</span>
-            <Link href="/privacidad">Aviso de privacidad</Link>
+            {" · "}<a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </p>
+          <p className={s.legal}>
+            © {ECONOMIA.anio} {SITE.razonSocial} · <Link href="/privacidad">Aviso de privacidad</Link> ·{" "}
             <Link href="/tratamiento-de-datos">Tratamiento de datos</Link>
-          </div>
-          <div className={`${s.cel} ${s.celFin}`}>
-            <span>Hoja</span>© {ECONOMIA.anio} {SITE.razonSocial}
-          </div>
+          </p>
         </div>
       </div>
     </footer>

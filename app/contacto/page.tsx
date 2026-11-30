@@ -18,7 +18,7 @@ export default function Contacto() {
         num="K-01"
         titulo="Contacto"
         dato={SITE.ciudad}
-        h1={<>Hablemos de<br />tu apartamento</>}
+        h1="Contacto"
         lead="Déjanos tus datos y un asesor te contacta por WhatsApp para agendar la visita a la sala de ventas."
       />
       <section className="section section--tight" style={{ paddingTop: 0 }}>

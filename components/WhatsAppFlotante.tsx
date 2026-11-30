@@ -17,7 +17,7 @@ export default function WhatsAppFlotante() {
         position: "fixed", right: 18, bottom: 18, zIndex: 40,
         width: 56, height: 56, display: "grid", placeItems: "center",
         background: "var(--verde)", color: "var(--grafito)",
-        border: "1.5px solid var(--grafito)", boxShadow: "4px 4px 0 var(--grafito)",
+        borderRadius: "50%", boxShadow: "0 6px 20px rgba(29, 36, 39, 0.22)",
       }}
     >
       <span style={{ width: 26, height: 26, display: "block" }}>

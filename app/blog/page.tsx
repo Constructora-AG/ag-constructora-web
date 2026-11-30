@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function Blog() {
   return (
     <>
-      <PageHead num="B-00" titulo="Blog" dato={`${POSTS.length} artículos`} h1={<>Subsidios,<br />noticias y tips</>}
+      <PageHead num="B-00" titulo="Blog" dato={`${POSTS.length} artículos`} h1="Blog"
         lead="Lo que necesitas saber antes de comprar: subsidios, crédito y cada paso del proceso." />
       <section className="section section--tight" style={{ paddingTop: 0 }}>
         <div className="wrap">

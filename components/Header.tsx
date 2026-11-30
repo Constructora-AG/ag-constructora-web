@@ -72,9 +72,8 @@ export default function Header() {
 
       <div id="menu-movil" className={s.movil} data-open={abierto} hidden={!abierto}>
         <nav aria-label="Menú móvil">
-          {NAV.map((n, i) => (
+          {NAV.map((n) => (
             <Link key={n.href} href={n.href} className={s.movilLink}>
-              <span className="mono cota-txt">{String(i + 1).padStart(2, "0")}</span>
               {n.label}
             </Link>
           ))}

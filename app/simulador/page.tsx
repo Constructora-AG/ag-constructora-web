@@ -20,7 +20,7 @@ export default async function SimuladorPage({ searchParams }: PageProps<"/simula
         num="C-01"
         titulo="Cálculo de cuota"
         dato={`SMMLV ${ECONOMIA.anio}: ${pesos(ECONOMIA.smmlv)}`}
-        h1={<>Simula tu<br />subsidio y cuota</>}
+        h1="Simula tu subsidio y tu cuota"
         lead="Con tus ingresos, tu grupo del Sisbén y tu ahorro calculamos cuánto cubren los subsidios, cuánto prestaría el banco y la cuota mensual estimada."
       />
       <section className="section section--tight" style={{ paddingTop: 0 }}>

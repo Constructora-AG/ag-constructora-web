@@ -48,7 +48,7 @@ export default function Nosotros() {
         num="N-01"
         titulo="Quiénes somos"
         dato={`${numero(TOTALES.viviendas)} viviendas · ${TOTALES.municipios} municipios`}
-        h1={<>Construimos para todos los niveles</>}
+        h1="Somos una constructora familiar del Atlántico"
         lead="AG Constructora pertenece a un grupo familiar con experiencia en distintos sectores de la economía del país. Diseñamos, planeamos y construimos nuestros proyectos en la región Caribe."
       />
 
@@ -98,8 +98,7 @@ export default function Nosotros() {
 
       <section className="section section--tight">
         <div className="wrap">
-          <Cajetin num="N-04" titulo="Experiencia en servicios" dato="Triple A · 2026" />
-          <h2 className="display d-l" style={{ marginBottom: 32 }}>Cuatro contratos<br />con Triple A</h2>
+          <Cajetin num="N-04" titulo="Contratos con Triple A en 2026" dato="Experiencia en servicios" />
           <div className={s.contratos}>
             {TRIPLE_A.map((t, i) => <div key={t}><span>Contrato {i + 1}</span>{t}</div>)}
           </div>

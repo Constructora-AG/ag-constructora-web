@@ -22,7 +22,7 @@ export default function ComoComprar() {
         num="G-01"
         titulo="Guía de compra"
         dato="5 pasos"
-        h1={<>De la visita<br />a las llaves</>}
+        h1="Cómo comprar tu apartamento"
         lead="Así es el proceso para comprar tu apartamento en Reservas del Manantial, desde la primera visita hasta la entrega."
       >
         <a href={SITE.abcCompra} className="btn btn--linea" target="_blank" rel="noopener">Descargar el ABC de la compra (PDF)</a>

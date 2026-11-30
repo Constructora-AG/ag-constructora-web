@@ -20,7 +20,7 @@ export default function Proyectos() {
         num="P-00"
         titulo="Índice de proyectos"
         dato={`${TOTALES.proyectos} proyectos · ${numero(TOTALES.viviendas)} viviendas`}
-        h1={<>Todos los<br />proyectos</>}
+        h1="Proyectos"
         lead="Tres conjuntos en venta en Reservas del Manantial, un centro comercial en la Calle 63 y cuatro proyectos ya entregados en el Atlántico y el Magdalena."
       >
         <Link href="/comparar" className="link-cota">Comparar proyectos en venta →</Link>
