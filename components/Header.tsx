@@ -24,23 +24,34 @@ export default function Header() {
   const abierto = abiertoEn === path;
   const setAbierto = (fn: (v: boolean) => boolean) => setAbiertoEn(fn(abierto) ? path : null);
   const [scrolled, setScrolled] = useState(false);
+  const [oscuro, setOscuro] = useState(false);
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
+    const on = () => {
+      setScrolled(window.scrollY > 24);
+      // Sobre secciones marcadas como oscuras (fotos, video) el encabezado se vuelve transparente.
+      const bajo = document.elementFromPoint(window.innerWidth / 2, 72);
+      setOscuro(!!bajo?.closest('[data-tono="oscuro"]'));
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
+    window.addEventListener("resize", on);
+    return () => {
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
+    };
+  }, [path]);
 
   useEffect(() => {
     document.documentElement.style.overflow = abierto ? "hidden" : "";
   }, [abierto]);
 
   return (
-    <header className={`${s.header} ${scrolled ? s.scrolled : ""}`}>
+    <header className={`${s.header} ${scrolled ? s.scrolled : ""}`} data-oscuro={oscuro && !abierto}>
       <div className={s.bar}>
         <Link href="/" className={s.logo} aria-label="AG Constructora, inicio">
-          <Image src="/img/ag-logo.png" alt="" width={84} height={57} priority />
+          <Image src="/img/ag-logo.png" alt="" width={84} height={57} priority className={s.logoOsc} />
+          <Image src="/img/ag-logo-claro.png" alt="" width={84} height={57} className={s.logoClaro} />
         </Link>
 
         <nav className={s.nav} aria-label="Principal">

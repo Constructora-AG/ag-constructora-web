@@ -74,3 +74,15 @@
 @media (max-width: 520px) {
   .acciones :global(.btn) { display: none; }
 }
+
+/* Sobre fotos y video: transparente y en blanco */
+.logoClaro { display: none !important; }
+.header[data-oscuro="true"] { background: transparent; backdrop-filter: none; border-bottom-color: transparent; color: #fff; }
+.header[data-oscuro="true"] .logoOsc { display: none !important; }
+.header[data-oscuro="true"] .logoClaro { display: block !important; }
+.header[data-oscuro="true"] .link[aria-current="page"] { color: #fff; }
+.header[data-oscuro="true"] .burger { background: transparent; border-color: rgba(255, 255, 255, 0.6); }
+.header[data-oscuro="true"] .burgerLines,
+.header[data-oscuro="true"] .burgerLines::before,
+.header[data-oscuro="true"] .burgerLines::after { background: #fff; }
+.header { transition: background 0.35s, color 0.35s, border-color 0.35s; }
