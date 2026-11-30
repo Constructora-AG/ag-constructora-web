@@ -1,0 +1,42 @@
+.notas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1.5px solid var(--grafito); background: var(--blanco); }
+.notas > div { padding: clamp(18px, 2.5vw, 30px); border-right: 1.5px solid var(--grafito); display: grid; gap: 12px; align-content: start; }
+.notas > div:last-child { border-right: 0; }
+.notas h2, .notas h3, .notas p { margin: 0; }
+.notas p, .notas li { color: var(--grafito-2); }
+.notas ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.notas :global(.link-cota) { justify-self: start; }
+@media (max-width: 900px) {
+  .notas { grid-template-columns: 1fr; }
+  .notas > div { border-right: 0; border-bottom: 1.5px solid var(--grafito); }
+  .notas > div:last-child { border-bottom: 0; }
+}
+
+.dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+@media (max-width: 900px) { .dos { grid-template-columns: 1fr; } }
+
+.foto { position: relative; aspect-ratio: 4 / 3; }
+.foto img { object-fit: cover; }
+
+.valores { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1.5px solid currentColor; border-left: 1.5px solid currentColor; }
+.valores li { padding: 20px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; display: grid; gap: 8px; align-content: start; }
+.valores h3, .valores p { margin: 0; }
+.valores p { color: #b5c3c8; }
+
+.servicios { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: clamp(24px, 4vw, 56px); }
+.servicios li { break-inside: avoid; padding: 14px 0; border-bottom: 1px solid var(--linea); display: flex; gap: 14px; align-items: baseline; font-size: 18px; }
+.servicios li::before { content: "◇"; color: var(--cota); }
+@media (max-width: 700px) { .servicios { columns: 1; } }
+
+.contratos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1.5px solid var(--grafito); background: var(--blanco); }
+.contratos > div { padding: 18px; border-right: 1.5px solid var(--grafito); font-weight: 700; }
+.contratos > div:last-child { border-right: 0; }
+.contratos span { display: block; font-family: var(--f-mono); font-size: 11px; font-weight: 400; color: var(--cota); margin-bottom: 8px; }
+@media (max-width: 900px) {
+  .contratos { grid-template-columns: 1fr 1fr; }
+  .contratos > div { border-bottom: 1.5px solid var(--grafito); }
+}
+
+.prosa { max-width: 72ch; }
+.prosa h2 { font-family: var(--f-display); font-stretch: 112%; font-weight: 800; text-transform: uppercase; font-size: 22px; margin: 2em 0 0.6em; line-height: 1.1; }
+.prosa p, .prosa li { color: var(--grafito-2); }
+.prosa a { color: var(--cota); }

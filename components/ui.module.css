@@ -1,0 +1,74 @@
+/* Tarjeta de proyecto */
+.card { position: relative; }
+.cardLink { display: grid; text-decoration: none; height: 100%; background: var(--blanco); border: 1.5px solid var(--grafito); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+.cardLink:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--cota); }
+.cardImg { position: relative; aspect-ratio: 4 / 3; border-bottom: 1.5px solid var(--grafito); overflow: hidden; }
+.cardImg::before { display: none; }
+.cardImg img { object-fit: cover; transition: transform 0.9s var(--ease); }
+.cardLink:hover .cardImg img { transform: scale(1.05); }
+.cardSello { position: absolute; left: 12px; top: 12px; z-index: 3; }
+.cardBody { padding: 18px 20px 22px; display: grid; gap: 10px; align-content: start; }
+.cardBody > :global(.mono) { margin: 0; }
+.cardBody h3 { margin: 0; }
+.resumen { margin: 0; color: var(--grafito-2); }
+.mini { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 4px 0 6px; padding-top: 10px; border-top: 1px dashed var(--linea); }
+.mini dt { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grafito-2); }
+.mini dd { margin: 0; font-weight: 700; }
+.cardBody :global(.link-cota) { justify-self: start; }
+
+/* Cuadro de áreas */
+.cuadro { overflow-x: auto; border: 1.5px solid currentColor; }
+.cuadro table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 16px; }
+.cuadro th, .cuadro td { padding: 12px 16px; text-align: left; border-bottom: 1px solid rgba(127, 145, 152, 0.4); }
+.cuadro thead th { font-family: var(--f-mono); font-size: 11.5px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1.5px solid currentColor; color: #8fb6dc; }
+.cuadro tbody th { font-weight: 700; }
+.cuadro tbody th a { text-decoration: none; }
+.cuadro tbody th a:hover { color: var(--verde); }
+.cuadro tbody tr { transition: background 0.2s; }
+.cuadro tbody tr:hover { background: rgba(255, 255, 255, 0.05); }
+.cuadro :global(.sello) { background: transparent; transform: none; }
+.cuadro :global(.sello--obra) { color: #8fb6dc; border-color: #8fb6dc; }
+.cuadro :global(.sello--entregado) { color: #a9b8be; border-color: #a9b8be; }
+.num { text-align: right !important; font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.cuadro tfoot th, .cuadro tfoot td { border-top: 1.5px solid currentColor; border-bottom: 0; font-family: var(--f-display); font-stretch: 125%; font-weight: 800; font-size: 20px; text-transform: uppercase; }
+.cuadro tfoot td { color: var(--verde); }
+
+/* Pasos */
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1.5px solid var(--grafito); background: var(--blanco); }
+.pasos li { padding: 22px 18px 26px; border-right: 1.5px solid var(--grafito); display: grid; gap: 10px; align-content: start; position: relative; }
+.pasos li:last-child { border-right: 0; }
+.pasos li:not(:last-child)::after {
+  content: "→"; position: absolute; right: -11px; top: 22px; width: 20px; height: 20px; z-index: 2;
+  display: grid; place-items: center; background: var(--calco); border: 1.5px solid var(--grafito); font-size: 12px;
+}
+.pasos h3 { margin: 0; }
+.pasos p { margin: 0; font-size: 15.5px; color: var(--grafito-2); }
+.pasoN { font-family: var(--f-mono); font-size: 13px; color: var(--cota); }
+.pasoLinks { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 4px; }
+.pasoLinks :global(.link-cota) { font-size: 11.5px; }
+@media (max-width: 1100px) {
+  .pasos { grid-template-columns: 1fr; }
+  .pasos li { border-right: 0; border-bottom: 1.5px solid var(--grafito); }
+  .pasos li:last-child { border-bottom: 0; }
+  .pasos li:not(:last-child)::after { content: "↓"; right: auto; left: 18px; top: auto; bottom: -11px; }
+}
+
+/* FAQ */
+.faq { border-top: 1.5px solid var(--grafito); }
+.faq details { border-bottom: 1.5px solid var(--grafito); }
+.faq summary {
+  list-style: none; cursor: pointer; padding: 20px 44px 20px 0; position: relative;
+  font-family: var(--f-display); font-stretch: 112%; font-weight: 800; font-size: clamp(18px, 1.7vw, 22px); text-transform: uppercase; line-height: 1.15;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 16px; font-family: var(--f-mono); font-size: 26px; font-weight: 400; color: var(--cota); transition: transform 0.3s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0 0 22px; max-width: 62ch; color: var(--grafito-2); }
+
+/* Encabezado de página interna */
+.head { padding: clamp(32px, 5vw, 72px) 0 clamp(32px, 5vw, 64px); }
+.headGrid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: end; }
+.headGrid h1 { font-size: clamp(40px, 6.2vw, 100px); }
+.headLead { display: grid; gap: 16px; justify-items: start; }
+.headLead :global(.lead) { margin: 0; }
+@media (max-width: 900px) { .headGrid { grid-template-columns: 1fr; } }

@@ -1,0 +1,44 @@
+.intro {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px);
+  align-items: end; margin-bottom: clamp(32px, 5vw, 56px);
+}
+.intro p { margin: 0; }
+@media (max-width: 900px) { .intro { grid-template-columns: 1fr; } }
+
+.bandaComparar {
+  margin-top: clamp(28px, 4vw, 48px); padding: 20px 24px; border: 1.5px dashed var(--grafito);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+}
+.bandaComparar p { margin: 0; }
+
+.tira { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: clamp(28px, 4vw, 48px); }
+.tiraItem { position: relative; aspect-ratio: 4 / 5; text-decoration: none; display: block; }
+.tiraItem::before { border-color: #6f7f86 !important; }
+.tiraItem img { object-fit: cover; filter: grayscale(0.6) contrast(1.05); transition: filter 0.5s; }
+.tiraItem:hover img { filter: none; }
+.tiraItem span {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 14px; z-index: 2;
+  background: linear-gradient(transparent, rgba(29, 36, 39, 0.92)); display: grid; gap: 2px;
+}
+.tiraItem b { font-family: var(--f-display); font-stretch: 112%; font-weight: 800; text-transform: uppercase; font-size: 17px; }
+.tiraItem i { font-style: normal; color: #a9b8be; font-size: 11px; }
+@media (max-width: 900px) { .tira { grid-template-columns: 1fr 1fr; } }
+
+.plaza { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.plazaImg { position: relative; aspect-ratio: 4 / 3; }
+.plazaImg img { object-fit: cover; }
+.plazaTxt { display: grid; gap: 16px; min-width: 0; }
+.plazaTxt :global(.sello) { justify-self: start; }
+.plazaTxt h2, .plazaTxt p { margin: 0; }
+.plazaCifras { display: grid; grid-template-columns: repeat(4, auto); gap: 10px 28px; margin: 8px 0; }
+.plazaCifras dt { font-family: var(--f-display); font-stretch: 125%; font-weight: 800; font-size: 34px; line-height: 1; }
+.plazaCifras dd { margin: 4px 0 0; color: var(--grafito-2); font-size: 11px; }
+.ctaRow { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 900px) {
+  .plaza { grid-template-columns: 1fr; }
+  .plazaCifras { grid-template-columns: repeat(2, auto); }
+}
+
+.faqWrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 72px); margin-top: clamp(56px, 8vw, 112px); align-items: start; }
+.faqWrap h3 { margin: 0; }
+@media (max-width: 900px) { .faqWrap { grid-template-columns: 1fr; } }

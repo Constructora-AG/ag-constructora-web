@@ -1,0 +1,26 @@
+.comp { display: grid; gap: 20px; }
+.controles { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; }
+.elige { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+
+.switch { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; font-family: var(--f-mono); font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; position: relative; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch span { width: 44px; height: 24px; border: 1.5px solid var(--grafito); background: var(--blanco); position: relative; transition: background 0.2s; }
+.switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 15px; height: 15px; background: var(--grafito); transition: transform 0.3s var(--ease); }
+.switch input:checked + span { background: var(--verde); }
+.switch input:checked + span::after { transform: translateX(20px); }
+.switch input:focus-visible + span { outline: 2px solid var(--cota); outline-offset: 3px; }
+
+.scroll { overflow-x: auto; border: 1.5px solid var(--grafito); background: var(--blanco); }
+.scroll:focus-visible { outline: 2px solid var(--cota); outline-offset: 3px; }
+.tabla { width: 100%; border-collapse: collapse; min-width: calc(200px + var(--n) * 180px); }
+.tabla th, .tabla td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--linea-fina); vertical-align: top; }
+.tabla td + td, .tabla th + td, .tabla thead th + th { border-left: 1px solid var(--linea-fina); }
+.tabla thead th { border-bottom: 1.5px solid var(--grafito); background: var(--calco); position: sticky; top: 0; }
+.tabla tbody th { font-weight: 400; color: var(--grafito-2); font-size: 15px; width: 220px; }
+.tabla tbody tr:hover td { background: #f1f5f6; }
+.nombre { display: block; font-family: var(--f-display); font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 22px; line-height: 1.05; margin-top: 4px; }
+.sep th { background: var(--grafito); color: var(--calco); font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 16px; }
+.check { font-size: 18px; color: var(--linea); }
+.check[data-si="true"] { color: var(--verde-osc); }
+.acciones td { display: table-cell; }
+.acciones td a { display: inline-flex; margin: 0 16px 8px 0; }

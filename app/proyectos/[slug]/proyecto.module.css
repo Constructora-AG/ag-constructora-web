@@ -1,0 +1,39 @@
+.hero { padding: clamp(32px, 5vw, 72px) 0 clamp(40px, 6vw, 88px); }
+.heroGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.heroTxt { display: grid; gap: 18px; justify-items: start; min-width: 0; }
+.heroTxt h1 { font-size: clamp(40px, 5.6vw, 88px); max-width: 100%; }
+.heroTxt :global(.lead) { margin: 0; }
+.logo { width: 72px; height: auto; }
+.precio { display: grid; gap: 2px; margin: 0; padding: 12px 16px; border: 1.5px solid var(--grafito); background: var(--blanco); }
+.precio strong { font-family: var(--f-display); font-stretch: 125%; font-weight: 800; font-size: 30px; line-height: 1.1; }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.heroImg { position: relative; aspect-ratio: 5 / 4; }
+.heroImg img { object-fit: cover; }
+
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin: clamp(32px, 5vw, 64px) 0 0; border: 1.5px solid var(--grafito); background: var(--blanco); }
+.cifras > div { padding: 16px 18px; border-right: 1.5px solid var(--grafito); }
+.cifras > div:last-child { border-right: 0; }
+.cifras dt { font-family: var(--f-display); font-stretch: 125%; font-weight: 800; font-size: clamp(22px, 2.6vw, 36px); line-height: 1; }
+.cifras dd { margin: 6px 0 0; color: var(--grafito-2); font-size: 11px; }
+
+.memoria { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); }
+.texto p { font-size: clamp(18px, 1.5vw, 21px); max-width: 60ch; }
+.leyenda { border: 1.5px solid var(--grafito); padding: 18px 20px; background: var(--blanco); align-self: start; }
+.leyenda p { margin: 0 0 12px; }
+.leyenda ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 20px; }
+.leyenda li { break-inside: avoid; padding: 5px 0; border-bottom: 1px dashed var(--linea); font-size: 15.5px; }
+.leyenda li::before { content: "◇ "; color: var(--verde-osc); }
+
+.video { margin-top: 16px; border: 1.5px solid var(--grafito); background: var(--grafito); }
+.video video { width: 100%; max-height: 70vh; }
+
+.mapa { position: relative; aspect-ratio: 16 / 9; background: var(--blanco); border: 1.5px solid var(--grafito); }
+.mapa img { object-fit: contain; }
+
+@media (max-width: 900px) {
+  .heroGrid, .memoria { grid-template-columns: 1fr; }
+  .cifras { grid-template-columns: 1fr 1fr; }
+  .cifras > div:nth-child(2) { border-right: 0; }
+  .cifras > div:nth-child(-n+2) { border-bottom: 1.5px solid var(--grafito); }
+  .leyenda ul { columns: 1; }
+}

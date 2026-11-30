@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AG Constructora · sitio web (rediseño «Plano vivo»)
 
-## Getting Started
-
-First, run the development server:
+Next.js 16 (App Router) + GSAP/ScrollTrigger + Lenis. Reemplaza el WordPress/Elementor de agconstructora.com.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev      # http://localhost:3000
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Dónde se edita qué
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Qué | Archivo |
+| --- | --- |
+| WhatsApp, teléfonos, correo, portal clientes | `lib/site.ts` → `SITE` |
+| Salario mínimo, reglas de subsidio, tasa, plazos | `lib/site.ts` → `ECONOMIA` |
+| Proyectos (cifras, precios en SMMLV, amenidades, tipologías, galería) | `lib/proyectos.ts` |
+| Plano interactivo de AQUA (espacios, medidas, renders) | `lib/planos.ts` |
+| Artículos del blog | `lib/blog.ts` |
+| Textos legales | `content/*.txt` |
+| Redirecciones desde las URL del WordPress | `next.config.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Pendientes por confirmar con AG
+- Precios: se muestran en SMMLV × salario 2026 (AQUA 90, La Fontana 99). Cascada Real sin precio.
+- La Fontana: el WP decía 500 unidades/15 torres; se usa 480/12 (versión más reciente).
+- 90.469 m² (dato anterior) no cuadra con la suma por proyecto (87.468 m², San Antonio sin dato).
+- Pin exacto de la sala de ventas (`SITE.geo`) y estimado de subsidio de caja (`ECONOMIA.subsidio.caja*`).
+- Aviso de privacidad heredado menciona «Grupo Bolívar» y la URL /pqrs, que ya no existe.
